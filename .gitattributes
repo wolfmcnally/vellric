@@ -1,6 +1,9 @@
 # Normalize line endings on commit; check out platform-native by default.
 * text=auto
 
+# Even a PDF with no NUL bytes uses byte offsets in its cross-reference table.
+*.pdf binary
+
 # Files that must stay LF regardless of platform.
 # bin/*.sh run under bash (Git Bash / WSL); a CRLF shebang breaks the interpreter.
 *.sh text eol=lf
