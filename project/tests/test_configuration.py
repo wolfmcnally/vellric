@@ -416,7 +416,7 @@ def test_installed_wheel_composes_outside_checkout(tmp_path):
     assert not Path(observed["conric"]).is_relative_to(project.parent.parent / "conric")
     assert any(
         "conric@git+https://github.com/wolfmcnally/conric.git@"
-        "ed9286297e92b8c049f70eb15a3b5556ed107ff0" == "".join(item.split())
+        "e1b66f2766863d97e3acb205cd11584c50f92acc" == "".join(item.split())
         for item in observed["requirements"]
     )
 

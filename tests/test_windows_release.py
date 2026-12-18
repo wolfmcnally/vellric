@@ -40,7 +40,7 @@ def fixture(tmp_path):
     (project / "pyproject.toml").write_text('[project]\nname="vellric"\nversion="0.2.4"\n')
     data = {
         "vellric": wheel("vellric", "0.2.4"),
-        "conric": wheel("conric", "0.1.0"),
+        "conric": wheel("conric", "1.0.0"),
         "demo": wheel("demo", "1.0", True),
     }
     source_bytes = b"synthetic source and build instructions"
@@ -55,7 +55,7 @@ version="0.2.4"
 source={{editable="."}}
 [[package]]
 name="conric"
-version="0.1.0"
+version="1.0.0"
 source={{git="https://example.invalid/conric.git?rev={revision}#{revision}"}}
 [[package]]
 name="demo"
@@ -78,7 +78,7 @@ wheels=[{{hash="sha256:{digest}"}}]
     requirements = []
     with zipfile.ZipFile(bundle, "w") as archive:
         for name, content in data.items():
-            version = {"vellric": "0.2.4", "conric": "0.1.0", "demo": "1.0"}[name]
+            version = {"vellric": "0.2.4", "conric": "1.0.0", "demo": "1.0"}[name]
             path = f"wheels/{name}-{version}-cp313-cp313-win_amd64.whl"
             if name == "conric":
                 path = RELEASE.CONRIC_WHEEL
@@ -277,7 +277,7 @@ def test_inventory_refuses_unlocked_or_unreleased_artifacts(tmp_path):
 
     demo_name = next(n for n in payload if "/demo-" in n)
     conric_requirement = f"./{RELEASE.CONRIC_WHEEL} --hash=sha256:"
-    rebuilt_conric = wheel("conric", "0.1.0") + b"differently built bytes"
+    rebuilt_conric = wheel("conric", "1.0.0") + b"differently built bytes"
     rebuilt_requirements = b"".join(
         (
             f"{conric_requirement}{hashlib.sha256(rebuilt_conric).hexdigest()}\n"

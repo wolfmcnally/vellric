@@ -37,12 +37,12 @@ EPOCH = 1609459200  # The build time the release procedure fixes, so equal input
 PIP_TOOL = "pip==26.2.2"
 # Conric's official release wheel, built from the commit the lock names. The wheel is pinned by
 # its own hash: the release page that serves it is not trusted for its content.
-CONRIC_SOURCE = "conric @ git+https://github.com/wolfmcnally/conric.git@ed9286297e92b8c049f70eb15a3b5556ed107ff0"
-CONRIC_VERSION = "0.1.0"
+CONRIC_SOURCE = "conric @ git+https://github.com/wolfmcnally/conric.git@e1b66f2766863d97e3acb205cd11584c50f92acc"
+CONRIC_VERSION = "1.0.0"
 CONRIC_WHEEL = (
-    "https://github.com/wolfmcnally/conric/releases/download/v0.1.0/conric-0.1.0-py3-none-any.whl"
+    "https://github.com/wolfmcnally/conric/releases/download/v1.0.0/conric-1.0.0-py3-none-any.whl"
 )
-CONRIC_WHEEL_SHA256 = "b2afe9998bf6a3a192c5fe6f86c4513cd2e64ed17932f497d3889c883f7bb92c"
+CONRIC_WHEEL_SHA256 = "479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c"
 
 INSTALL = """\
 Vellric {version} for Windows x64, Python {python}

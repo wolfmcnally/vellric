@@ -7,7 +7,7 @@ Vellric reads a PDF on your own machine and publishes one complete, inspectable 
 Start with [Get Started](getting_started.md) to install Vellric and convert a first document. [Command Line](command_line.md) summarizes the commands, the result layout and the exit codes.
 
 ```admonish note title="Status"
-This manual describes Vellric 0.2.6. PDF inspection, conversion, rendering and English OCR are qualified on macOS and Linux arm64 fixtures. The optional vision pass, which sends page images to a model you choose, is off by default; its human acceptance remains open and unqualified. The repository's `project/docs/` directory holds the complete reference for each topic summarized here.
+This manual describes Vellric 1.0.0. The matching release notes record the verified environments for PDF inspection, conversion, rendering and English OCR. The optional vision pass sends page images to a model you choose. It is off by default and remains unqualified. The repository's `project/docs/` directory holds the complete reference for each topic summarized here.
 ```
 
 Vellric is developed with the [Agentic Coding Starter](https://github.com/wolfmcnally/agentic-coding-starter) methodology: written briefs, binding policies, a phased plan, independent review and executable checks. That methodology is documented in its own manual; this one is about Vellric.

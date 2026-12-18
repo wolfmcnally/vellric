@@ -1,5 +1,5 @@
 {
-  "scope": "As of 2026-10-21: actual macOS arm64 locked Vellric runtime with OCR and vision extras, excluding the project itself. These dependency binaries are not bundled in the project wheel. Notice texts are retained in the local release companion; source/engine/install/CI results remain separate gates.",
+  "scope": "macOS arm64 locked Vellric runtime with OCR and vision extras, excluding the project itself. Conric was rechecked for 1.0.0 against the published wheel and source. The other observations are retained from 2026-10-21. These dependency binaries are not bundled in the project wheel. Notice texts are retained in the local release companion; source/engine/install/CI results remain separate gates.",
   "components": [
     {
       "environment": "vellric-ocr-vision",
@@ -138,13 +138,13 @@
     {
       "environment": "vellric-ocr-vision",
       "name": "conric",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "license_expression": "MIT",
       "license": null,
       "license_classifiers": [],
       "notice_files": [
         {
-          "path": "conric-0.1.0.dist-info/licenses/LICENSE",
+          "path": "conric-1.0.0.dist-info/licenses/LICENSE",
           "sha256": "2bc7d883055c7cfffc6a9f448ef06163584e32ab5a5b7fa7d12daa58416472ff",
           "bytes": 1069
         }
@@ -155,8 +155,8 @@
         "url": "https://github.com/wolfmcnally/conric.git",
         "vcs_info": {
           "vcs": "git",
-          "commit_id": "ed9286297e92b8c049f70eb15a3b5556ed107ff0",
-          "requested_revision": "ed9286297e92b8c049f70eb15a3b5556ed107ff0"
+          "commit_id": "e1b66f2766863d97e3acb205cd11584c50f92acc",
+          "requested_revision": "e1b66f2766863d97e3acb205cd11584c50f92acc"
         }
       }
     },

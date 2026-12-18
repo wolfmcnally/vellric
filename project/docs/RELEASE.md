@@ -1,4 +1,10 @@
-# Vellric 0.2.6 configuration, brokered-vision and Windows-cleanup release preparation
+# Vellric 1.0.0
+
+This stable release keeps the 0.2.6 configuration, command interface, page citations and document bundle format. The standard package pins Conric 1.0.0 at its release commit. The Windows ZIP uses the official Conric 1.0.0 wheel with SHA-256 `479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c`. Both documented offline installation commands remain supported.
+
+Release qualification covers explicit configuration, native PDF extraction, physical page citations, OCR and the offline Windows bundle. Cloud vision remains off by default and unqualified. Human desktop acceptance remains open.
+
+## Vellric 0.2.6 configuration, brokered vision and Windows cleanup (historical)
 
 This version runs the conversion workflow from explicit configuration: a Conric `--config` file sets conversion, OCR, resource limits, diagnostics and child paths, with explicit CLI values taking precedence. Bedrock vision gains three selectable transports (bearer, SigV4 and a caller-supplied broker command that receives only named inherited descriptors), and no transport falls back to another; the broker command transport requires POSIX process supervision and is refused on Windows. The broker's cleanup no longer calls the POSIX-only `os.getsid` on Windows, where that call replaced the broker's own error; on Windows it ends the broker leader, the only process the call owns, and on POSIX it keeps observing and killing the broker's process group. The runtime dependency closure is unchanged; the optional `bedrock` extra installs botocore 1.44.4 separately. The Windows bundle now carries Conric's official v0.1.0 release wheel, built from the same locked commit and pinned by its hash, instead of a wheel built from that commit on the build machine, whose bytes depended on the machine's Git checkout.
 

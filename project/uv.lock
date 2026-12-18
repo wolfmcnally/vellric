@@ -489,8 +489,8 @@ wheels = [
 
 [[package]]
 name = "conric"
-version = "0.1.0"
-source = { git = "https://github.com/wolfmcnally/conric.git?rev=ed9286297e92b8c049f70eb15a3b5556ed107ff0#ed9286297e92b8c049f70eb15a3b5556ed107ff0" }
+version = "1.0.0"
+source = { git = "https://github.com/wolfmcnally/conric.git?rev=e1b66f2766863d97e3acb205cd11584c50f92acc#e1b66f2766863d97e3acb205cd11584c50f92acc" }
 dependencies = [
     { name = "pyyaml" },
 ]
@@ -2212,7 +2212,7 @@ wheels = [
 
 [[package]]
 name = "vellric"
-version = "0.2.6"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "conric" },
@@ -2248,7 +2248,7 @@ dev = [
 requires-dist = [
     { name = "anthropic", marker = "extra == 'vision'", specifier = "==1.12.0" },
     { name = "botocore", marker = "extra == 'bedrock'", specifier = "==1.44.4" },
-    { name = "conric", git = "https://github.com/wolfmcnally/conric.git?rev=ed9286297e92b8c049f70eb15a3b5556ed107ff0" },
+    { name = "conric", git = "https://github.com/wolfmcnally/conric.git?rev=e1b66f2766863d97e3acb205cd11584c50f92acc" },
     { name = "ocrmypdf", marker = "extra == 'ocr'", specifier = "==17.7.0" },
     { name = "pillow", specifier = "==12.3.0" },
     { name = "pymupdf", specifier = "==1.28.2" },

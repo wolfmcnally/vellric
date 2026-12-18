@@ -184,7 +184,7 @@ def test_the_bundled_wheel_names_conric_by_version(tmp_path, monkeypatch):
     first = wheel(tmp_path / "first.whl", metadata)
     second = wheel(tmp_path / "second.whl", metadata)
     for path in (first, second):
-        windows_bundle.pin_bundled_conric(path, source, "conric==0.1.0")
+        windows_bundle.pin_bundled_conric(path, source, "conric==1.0.0")
     assert first.read_bytes() == second.read_bytes()
     with zipfile.ZipFile(first) as archive:
         assert [info.filename for info in archive.infolist()] == names
@@ -194,7 +194,7 @@ def test_the_bundled_wheel_names_conric_by_version(tmp_path, monkeypatch):
         }
         rewritten = archive.read(names[1])
         rows = archive.read(names[2]).decode().splitlines()
-    assert rewritten.decode() == metadata.replace(source, "conric==0.1.0")
+    assert rewritten.decode() == metadata.replace(source, "conric==1.0.0")
     digest = base64.urlsafe_b64encode(hashlib.sha256(rewritten).digest()).rstrip(b"=").decode()
     assert rows[1] == f"{names[1]},sha256={digest},{len(rewritten)}"
     assert rows[0] == "vellric/__init__.py,sha256=x,1" and rows[2] == f"{names[2]},,"
@@ -202,7 +202,7 @@ def test_the_bundled_wheel_names_conric_by_version(tmp_path, monkeypatch):
     other = wheel(tmp_path / "other.whl", metadata.replace("a" * 40, "b" * 40))
     before = other.read_bytes()
     with pytest.raises(SystemExit, match="exact locked Conric source"):
-        windows_bundle.pin_bundled_conric(other, source, "conric==0.1.0")
+        windows_bundle.pin_bundled_conric(other, source, "conric==1.0.0")
     assert other.read_bytes() == before
 
 
@@ -217,7 +217,7 @@ def test_the_bundle_takes_conric_as_its_pinned_official_wheel(tmp_path, monkeypa
 
     def lock(revision: str) -> None:
         (project / "uv.lock").write_text(
-            '[[package]]\nname = "conric"\nversion = "0.1.0"\nsource = { git = '
+            '[[package]]\nname = "conric"\nversion = "1.0.0"\nsource = { git = '
             f'"https://github.com/wolfmcnally/conric.git?rev={revision}#{revision}" }}\n'
         )
 
@@ -228,7 +228,7 @@ def test_the_bundle_takes_conric_as_its_pinned_official_wheel(tmp_path, monkeypa
     lock(commit)
     assert windows_bundle.select_official_conric(selected) == (
         windows_bundle.CONRIC_SOURCE,
-        "conric==0.1.0",
+        "conric==1.0.0",
     )
     official = f"conric @ {windows_bundle.CONRIC_WHEEL} --hash=sha256:"
     assert selected.read_text() == compiled.replace(
@@ -253,6 +253,6 @@ def test_the_bundle_takes_conric_as_its_pinned_official_wheel(tmp_path, monkeypa
         windows_bundle, "CONRIC_WHEEL_SHA256", hashlib.sha256(fetched.read_bytes()).hexdigest()
     )
     windows_bundle.check_conric_wheel(wheels)
-    (wheels / "conric-0.1.0-cp313-cp313-win_amd64.whl").write_bytes(b"a second Conric")
+    (wheels / "conric-1.0.0-cp313-cp313-win_amd64.whl").write_bytes(b"a second Conric")
     with pytest.raises(SystemExit, match="exactly the pinned Conric wheel"):
         windows_bundle.check_conric_wheel(wheels)
