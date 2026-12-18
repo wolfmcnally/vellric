@@ -19,6 +19,14 @@ RELEASE = importlib.util.module_from_spec(SPEC)
 LOADER.exec_module(RELEASE)
 
 
+def test_qualified_source_materials_bind_the_project_lock():
+    # Synthetic assembly tests cannot detect a stale digest in the real release declaration.
+    closure = json.loads((ROOT / "lib/windows-release-sources.json").read_text())
+    if closure["status"] == "qualified":
+        lock = (ROOT / "project/uv.lock").read_bytes().replace(b"\r\n", b"\n")
+        assert hashlib.sha256(lock).hexdigest() == closure["uv_lock_sha256"]
+
+
 def wheel(name, version, native=False):
     stream = io.BytesIO()
     with zipfile.ZipFile(stream, "w") as archive:

@@ -19,13 +19,34 @@
       "with": ""
     }
   },
+  "pytest:project/tests/test_configuration.py::test_installed_wheel_composes_outside_checkout": {
+    "command": "./bin/test -n 0 'project/tests/test_configuration.py::test_installed_wheel_composes_outside_checkout' -q",
+    "defect": "The isolated metadata reader returns the previous dependency commit even though the runtime still composes settings.",
+    "expect": "assert False",
+    "plant": {
+      "path": "project/tests/test_configuration.py",
+      "replace": "'requirements': requires('vellric')",
+      "with": "'requirements': [item.replace('e1b66f2766863d97e3acb205cd11584c50f92acc', 'ed9286297e92b8c049f70eb15a3b5556ed107ff0') for item in requires('vellric')]"
+    }
+  },
   "pytest:project/tests/test_release_version.py::test_the_bundle_takes_conric_as_its_pinned_official_wheel": {
-    "defect": "The bundle builder no longer checks that the lock still names the commit the pinned official Conric wheel was built from, so a moved lock would ship the old wheel.",
-    "expect": "DID NOT RAISE",
+    "command": "./bin/test -n 0 'project/tests/test_release_version.py::test_the_bundle_takes_conric_as_its_pinned_official_wheel' -q",
+    "defect": "The bundle selection returns the previous version as the install requirement.",
+    "expect": "conric==0.1.0",
     "plant": {
       "path": "project/packaging/windows_bundle.py",
-      "replace": "    if requirement != CONRIC_SOURCE or package[\"version\"] != CONRIC_VERSION:\n        raise SystemExit(\"The locked Conric is not the commit its pinned wheel was built from\")\n",
-      "with": ""
+      "replace": "return requirement, f\"conric=={CONRIC_VERSION}\"",
+      "with": "return requirement, \"conric==0.1.0\""
+    }
+  },
+  "pytest:project/tests/test_release_version.py::test_the_bundled_wheel_names_conric_by_version": {
+    "command": "./bin/test -n 0 'project/tests/test_release_version.py::test_the_bundled_wheel_names_conric_by_version' -q",
+    "defect": "The metadata rewrite emits a stale offline requirement.",
+    "expect": "conric==0.1.0",
+    "plant": {
+      "path": "project/packaging/windows_bundle.py",
+      "replace": "f\"Requires-Dist: {pinned}\" if line in conric",
+      "with": "\"Requires-Dist: conric==0.1.0\" if line in conric"
     }
   },
   "pytest:project/tests/test_vision.py::test_broker_cleanup_without_posix_sessions_keeps_the_broker_error[False]": {
@@ -1124,6 +1145,16 @@
       "path": "bin/windows-release",
       "replace": "        if name == \"conric\" and (path != CONRIC_WHEEL or digest != CONRIC_WHEEL_SHA256):\n            raise ValueError(\"Conric wheel is not the pinned official release wheel\")\n",
       "with": ""
+    }
+  },
+  "pytest:tests/test_windows_release.py::test_qualified_source_materials_bind_the_project_lock": {
+    "command": "./bin/test -n 0 'tests/test_windows_release.py::test_qualified_source_materials_bind_the_project_lock' -q",
+    "defect": "The real qualified closure still binds the prior lock after a dependency update.",
+    "expect": "e08d18cb8edd",
+    "plant": {
+      "path": "lib/windows-release-sources.json",
+      "replace": "e08d18cb8edde9de93a1c14bfdac2a1ae0f884933d6e33a9b5f63745f99bcc56",
+      "with": "45d5a7ca1878daacc2e450855f544d256944579a0a17831068068cdb415237c4"
     }
   }
 }

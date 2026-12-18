@@ -1,7 +1,7 @@
 {
   "schema": "vellric.windows-source-closure/1.0",
   "status": "qualified",
-  "uv_lock_sha256": "45d5a7ca1878daacc2e450855f544d256944579a0a17831068068cdb415237c4",
+  "uv_lock_sha256": "e08d18cb8edde9de93a1c14bfdac2a1ae0f884933d6e33a9b5f63745f99bcc56",
   "native_versions": {
     "pymupdf": "1.28.2",
     "mupdf": "1.28.2",
