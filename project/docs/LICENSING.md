@@ -1,8 +1,8 @@
 # Licensing and source
 
-Vellric 1.0.0 uses Conric 1.0.0 and PyYAML, both MIT licensed. The published Conric wheel carries its unchanged MIT license. The installed inventory lists the exact release commit and notice digest. The optional `bedrock` extra installs botocore 1.44.4 (Apache-2.0) separately. Windows distribution requires separate source, notice and offline installation checks.
+Vellric 1.0.1 uses Conric 1.0.0 and PyYAML, both MIT licensed. The published Conric wheel carries its unchanged MIT license. The installed inventory lists the exact release commit and notice digest. The optional `bedrock` extra installs botocore 1.44.4 (Apache-2.0) separately. Windows distribution requires separate source, notice and offline installation checks.
 
-Vellric 1.0.0 is AGPL-3.0-only. The [full license](../LICENSE), [NOTICE](../NOTICE) and original MIT grants under LICENSES accompany the wheel and source. Those grants remain in force. No commercial Artifex grant is claimed.
+Vellric 1.0.1 is AGPL-3.0-only. The [full license](../LICENSE), [NOTICE](../NOTICE) and original MIT grants under LICENSES accompany the wheel and source. Those grants remain in force. No commercial Artifex grant is claimed.
 
 The project wheel ships Vellric source, docs and notices. PyMuPDF/MuPDF and optional OCR dependencies/system engines install separately and keep their own AGPL/MPL/LGPL/Apache/BSD/MIT and component notices. The exact installed dependency inventory is [dependencies-qualified.json](dependencies-qualified.json); actual notice texts are retained in the local release companion, while the lock records registry source archive hashes and Conric's immutable source commit. This is not a wholly permissive OCR stack. The optional `vision` extra installs MIT-licensed `anthropic` 1.12.0 and its locked dependencies, now included in that inventory. Human real-provider acceptance remains separate.
 

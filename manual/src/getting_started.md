@@ -11,7 +11,7 @@ uv venv --python 3.12 .venv
 ```
 
 ```bash
-uv pip install --python .venv/bin/python ./vellric-1.0.0-py3-none-any.whl
+uv pip install --python .venv/bin/python ./vellric-1.0.1-py3-none-any.whl
 ```
 
 Confirm the installation and see what the machine supports:
@@ -37,7 +37,7 @@ Convert a PDF without OCR. The output directory must not exist yet:
 Install the `ocr` extra, then the system engines it drives: Tesseract 5.5.2 with the `eng` and `osd` language data, Ghostscript and qpdf. Python installation does not install these engines. Run `doctor` again; it refuses unqualified Tesseract versions rather than guessing.
 
 ```bash
-uv pip install --python .venv/bin/python './vellric-1.0.0-py3-none-any.whl[ocr]'
+uv pip install --python .venv/bin/python './vellric-1.0.1-py3-none-any.whl[ocr]'
 ```
 
 Then convert with the default `--ocr auto`, which recognizes the pages that have no native text or are mostly covered by images:

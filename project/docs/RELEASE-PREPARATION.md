@@ -1,8 +1,8 @@
 # Prepared standalone release route
 
-## Current 1.0.0 scope
+## Current 1.0.1 scope
 
-Version 1.0.0 keeps the 0.2.6 Python and command interfaces, configuration and PDF bundle format. Use the exact Conric 1.0.0 Git commit in the project and its published wheel in the Windows bundle. Verify that every other dependency wheel matches 0.2.6. Keep cloud vision outside the qualified scope.
+Version 1.0.1 fixes test storage cleanup and keeps the 1.0.0 Python and command interfaces, configuration and PDF bundle format. Use the exact Conric 1.0.0 Git commit in the project and its published wheel in the Windows bundle. Verify that every dependency wheel, native library and notice matches 1.0.0. Keep cloud vision outside the qualified scope.
 
 ## 0.2.6 scope (historical)
 
@@ -70,7 +70,7 @@ uv pip install --python /absolute/isolated/vellric-env/bin/python --no-deps -r r
 ```
 
 ```bash
-uv pip install --python /absolute/isolated/vellric-env/bin/python --no-deps dist/vellric-1.0.0-py3-none-any.whl
+uv pip install --python /absolute/isolated/vellric-env/bin/python --no-deps dist/vellric-1.0.1-py3-none-any.whl
 ```
 
 ```bash

@@ -1,6 +1,6 @@
-# Vellric 1.0.0
+# Vellric 1.0.1
 
-This stable release keeps the 0.2.6 configuration, command interface, page citations and document bundle format. The standard package pins Conric 1.0.0 at its release commit. The Windows ZIP uses the official Conric 1.0.0 wheel with SHA-256 `479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c`. Both documented offline installation commands remain supported.
+This patch confines temporary script environments and test traces to the repository test run. It preserves the 1.0.0 configuration, command interface, page citations and document bundle format. The standard package pins Conric 1.0.0 at its release commit. The Windows ZIP uses the official Conric 1.0.0 wheel with SHA-256 `479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c`. Both documented offline installation commands remain supported.
 
 Release qualification covers explicit configuration, native PDF extraction, physical page citations, OCR and the offline Windows bundle. Cloud vision remains off by default and unqualified. Human desktop acceptance remains open.
 

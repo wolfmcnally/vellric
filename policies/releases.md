@@ -4,9 +4,10 @@ This policy governs how a Vellric version is prepared, tagged and published on G
 
 ## Authority
 
-- A release needs the owner's current authorization naming the version. Agents prepare it: they bump the version, update the guides, run the gates, build the artifacts locally and draft the release notes.
-- Tags belong to the owner (hard rule 1). An agent creates a tag only on the owner's explicit, current instruction naming the version, and never moves or deletes one.
-- The owner publishes the GitHub release. An agent runs `gh release create`, uploads an asset or publishes a draft only under an explicit, current instruction naming the version and the artifacts.
+- The owner must currently authorize the release and its scope. Within that scope the worker selects the SemVer bump from the actual changes since the previous release and records the version and rationale in the private release receipt. The owner need not supply the number. Honor any explicit version constraint and resolve any conflict with the owner before proceeding.
+- Use a patch for compatible fixes, including test tooling corrections, a minor for compatible new functionality and a major for incompatible public changes. Choosing a version grants no authority to break compatibility, waive a gate, change the approved artifacts or add a distribution channel.
+- The worker updates the version and guides, runs the gates, builds the artifacts locally and drafts the release notes. Tags belong to the owner (hard rule 1). A worker may create the selected version's tag only with the owner's explicit, current authorization to tag that release. Never move or delete a tag.
+- The owner controls GitHub publication. A worker may create a draft, upload an asset or publish only with the owner's explicit, current instruction covering that action, release and artifact set. Any exception requires its own owner decision and applies only within the approved scope.
 - No release goes to a package index. Windows binary distribution requires the current owner authorization and exact source/notice qualification below, retaining established distribution decisions for unchanged components.
 
 ## One-release ruling: v0.2.2 (2026-10-21)
@@ -38,7 +39,7 @@ After a user inside an enclave without GitHub access could not install the 0.2.4
 
 ## Standard release contents (owner ruling, 2026-11-04)
 
-The owner ratified these four rules as standing policy for every release from v0.2.5 on. They do not replace the version authorization, tag and publication rules above or below.
+The owner ratified these four rules as standing policy for every release from v0.2.5 on. They do not replace the release authorization, version selection, tagging and publication rules above or below.
 
 1. **Three assets.** Every release publishes the project wheel, the source archive and the Windows ZIP `vellric-X.Y.Z-windows-x64-py313.zip`, built from the release tag. The ZIP needs no separate distribution ruling while the bundled dependency wheels, native runtime and notices are byte-identical to the last distributed bundle. A change to any of them needs fresh source/notice qualification and current owner authorization of that change.
 2. **Offline install, proved offline.** The ZIP must install with no network access: no package index, no GitHub and no Git. The Windows workflow proves every install command any released bundle has documented, with pip's cache disabled and Git allowed no transport, until the release notes explicitly retire that command. At present these are the hash-checked `--no-deps -r requirements-wheels.txt` command and the resolving `--find-links wheels "vellric[ocr]==X.Y.Z"` command. A pass on a networked runner without those controls is not evidence of an offline install.

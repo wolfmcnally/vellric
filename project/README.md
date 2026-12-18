@@ -2,9 +2,9 @@
 
 Vellric inspects PDFs, preserves exact native text, recovers scans at four rotations, and exports optional native Markdown, page images and layout artifacts. Each CLI invocation owns one complete document job and publishes an inspectable bundle atomically. Native and OCR jobs run independently without account credentials or a model provider.
 
-The current candidate is **1.0.0**, licensed **AGPL-3.0-only**. Public source history retains its audited root and subsequent qualified commits. Original MIT grants and dependency notices are retained.
+The current candidate is **1.0.1**, licensed **AGPL-3.0-only**. Public source history retains its audited root and subsequent qualified commits. Original MIT grants and dependency notices are retained.
 
-Version 1.0.0 preserves existing PDF output, configuration, page citations and offline installation commands. It pins the stable Conric 1.0.0 release. The Windows ZIP includes its official wheel. Cloud vision remains off by default and unqualified.
+Version 1.0.1 cleans up temporary script environments and traces when repository tests finish. It preserves existing PDF output, configuration, page citations and offline installation commands. It pins the stable Conric 1.0.0 release. The Windows ZIP includes its official wheel. Cloud vision remains off by default and unqualified.
 
 Version 0.2.6 added explicit configuration of conversion, OCR, resource limits and child paths through a Conric `--config` file (explicit CLI values take precedence), and selectable Bedrock vision transports: bearer, SigV4 and a caller-supplied broker command that receives only named inherited descriptors. No transport ever falls back to another. Linux arm64 offline installation is documented in [LINUX-ARM64-OFFLINE.md](docs/LINUX-ARM64-OFFLINE.md). Vision remains off by default; cloud-vision human acceptance remains OPEN and UNQUALIFIED, and no provider was called during verification.
 
@@ -22,7 +22,7 @@ With Python 3.12+ and uv and existing authorized Git access, from the directory 
 
 ```bash
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python ./vellric-1.0.0-py3-none-any.whl
+uv pip install --python .venv/bin/python ./vellric-1.0.1-py3-none-any.whl
 .venv/bin/vellric --version
 .venv/bin/vellric doctor --json
 .venv/bin/vellric convert input.pdf --ocr never --structure native --out converted --status-json

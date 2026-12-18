@@ -1,7 +1,7 @@
 {
   "schema": "vellric.windows-source-closure/1.0",
   "status": "qualified",
-  "uv_lock_sha256": "e08d18cb8edde9de93a1c14bfdac2a1ae0f884933d6e33a9b5f63745f99bcc56",
+  "uv_lock_sha256": "4d839453192db19f1624c475808ae0b5e3ab70de1a8ced7535358ec2b98a94a4",
   "native_versions": {
     "pymupdf": "1.28.2",
     "mupdf": "1.28.2",
@@ -329,9 +329,9 @@
       "purpose": "Official MSYS2 GCC16.1 source/build/patch bundle for compiler revisions observed in retained native DLLs; binary-source audit still pending"
     },
     {
-      "file": "vellric-1.0.0.tar.gz",
-      "sha256": "9c47733c472e2a44f8b51d30db5feae678274c876e2ed1290ba8565884243e8f",
-      "upstream": "https://github.com/wolfmcnally/vellric/releases/download/v1.0.0/vellric-1.0.0.tar.gz",
+      "file": "vellric-1.0.1.tar.gz",
+      "sha256": "bbbabe325b3cdf69d3d20751b6e5de05000cc281aa36d060415ad8352ff24759",
+      "upstream": "https://github.com/wolfmcnally/vellric/releases/download/v1.0.1/vellric-1.0.1.tar.gz",
       "purpose": "Exact corresponding release source including the bundle builder and offline dependency metadata rewrite. Built from the same source at the fixed epoch."
     },
     {
@@ -356,9 +356,9 @@
   "notice": "WINDOWS NATIVE SOURCE AND NOTICE COMPANION\n\nThis companion applies only to the exact wheels and native hashes in WINDOWS-RELEASE.json. Original wheels and their notices are preserved byte-for-byte. Each dependency retains its own terms; this is not a relicensing or a grant of rights absent from its upstream license.\n\npi-heif notice correction: its original LICENSES_bundled.txt points to older libheif1.18.1/libde2651.0.15. The actual locked Windows DLLs report libheif1.23.0 and libde2651.1.1; their complete corresponding source archives and the locked pi-heif Windows PKGBUILD are supplied under sources/. The original incorrect notice is retained for provenance rather than rewritten.\n\nThe bundled GCC runtime DLLs identify GCC16.1.0 MSYS2 Rev2/Rev5 compiler objects. Both official source/patch/build packages are supplied, including original GCC sources, with GPL3/GCC runtime-exception terms retained among third-party-notices and source files. Full winpthreads COPYING, including the mingw-w64 and derived Lockless copyright/permission/disclaimer text, is also supplied. Notice retrieval does not invent a DLL build-version identity.\n\nPyMuPDF and MuPDF1.28.2 use the AGPL branch: full locked PyMuPDF and complete matching MuPDF sources/build material accompany the bundle. The full AGPL is LICENSE, and all corresponding-source copyrights and third-party notices remain in the supplied archives. Sources for the exact Vellric and MIT Conric revisions are included as well. The bundled Conric wheel is the official v1.0.0 release wheel. Its package and license files match the included release source byte for byte.\n\nLGPL shared libraries remain separate DLLs. Recipients may rebuild, replace or relink them for modifications/debugging under their licenses. requirements-wheels.txt describes the qualified unmodified distribution; it is not a prohibition or technical lock on modified installations. A modified wheel needs its own correct RECORD and installation hashes; no signing key or secret is required by this distribution to make such a modified installation.\n\nOther original license texts and build-specific SBOM/notice records are copied under third-party-notices/ without replacing the versions inside the wheels. The Microsoft runtime remains subject to its applicable Microsoft terms; neither this document, a manifest status nor a passing test supplies Visual Studio entitlement or redistribution permission. The operator confirmed existing approval of the established unchanged bundle/runtime for this release. That disposition and preserved research are recorded separately; no new Microsoft license or entitlement is asserted by this archive.\n",
   "distribution_disposition": {
     "as_of": "2026-12-18",
-    "scope": "Vellric 1.0.0 Windows x64 Python 3.13 ZIP with the project wheel and the official Conric 1.0.0 wheel. All other bundled wheels, native libraries and notices must match 0.2.6.",
-    "evidence": "Conric wheel SHA-256 479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c. The MIT license matches 0.2.6 companion bytes, SHA-256 2bc7d883055c7cfffc6a9f448ef06163584e32ab5a5b7fa7d12daa58416472ff. The Python modules match the corresponding published source. Only the project and Conric changed in the lock. Confirm binary equality for the other 30 wheels and verify installation in Windows qualification.",
-    "basis": "The operator approved the Conric 1.0.0 substitution for this version after source, notice, digest and offline Windows checks. The existing distribution decision continues for the byte-identical runtime, remaining dependency wheels and notices.",
+    "scope": "Vellric 1.0.1 Windows x64 Python 3.13 ZIP. All 31 dependency wheels, native libraries and notices must match 1.0.0.",
+    "evidence": "Only the project version changes in the lock. Compare every dependency wheel against the published 1.0.0 ZIP, including the official Conric 1.0.0 wheel (SHA-256 479cdc354c9fc2ccee76927dea99e60b3ca1e454274074e046079e5b0772bb9c). Verify the matching release source, unchanged notices and offline installation in Windows qualification.",
+    "basis": "The operator approved distribution of this patch with the unchanged 1.0.0 runtime. The existing disposition applies only to identical dependency wheels, native libraries and notices.",
     "limit": "This records the operator distribution disposition and technical source/notice qualification; it does not assert a new Microsoft grant, entitlement or license acceptance."
   }
 }
